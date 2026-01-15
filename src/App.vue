@@ -1,30 +1,65 @@
 <script setup>
-import HelloWorld from './components/HelloWorld.vue'
+import Item from "./components/ItemView.vue";
+import {useSelectedItem} from "./composables/selected-item.js";
+import {useUserItems} from "./composables/user-items.js";
+
+const {items, selectItem, selectedItem} = useSelectedItem()
+const {list, userItems, addItem, removeItem} = useUserItems()
 </script>
 
 <template>
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="/vite.svg" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://vuejs.org/" target="_blank">
-      <img src="./assets/vue.svg" class="logo vue" alt="Vue logo" />
-    </a>
+  <div class="top-panel">
+    <div class="user-items">
+      <Item v-for="item in userItems" small :item="item" :key="item.id" @click="removeItem(item)"/>
+    </div>
+    <div>
+      <Item :item="selectedItem"/>
+    </div>
   </div>
-  <HelloWorld msg="Vite + Vue" />
+  <div class="bottom-panel">
+    <div class="container">
+      <Item v-for="item in list" :item="item" :key="item.id" @click="addItem(item)"/>
+    </div>
+    <div class="container">
+      <Item v-for="item in items" :item="item" :key="item.id" @click="selectItem(item)"/>
+    </div>
+  </div>
 </template>
 
 <style scoped>
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+.top-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3rem;
 }
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+
+.bottom-panel {
+  padding: 3rem;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+
+  & .container {
+    border: #535bf2 solid 3px;
+    padding: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
 }
-.logo.vue:hover {
-  filter: drop-shadow(0 0 2em #42b883aa);
+
+.user-items {
+  border: #535bf2 solid 3px;
+  padding: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  width: 200px;
+  height: 200px;
+  font-size: 0.5rem;
 }
 </style>
