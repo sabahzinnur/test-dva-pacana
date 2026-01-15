@@ -11,7 +11,7 @@ const list = [
     {id: 8, name: "T-shirt 4"}
 ];
 
-
+// Намерено вынесено для глобального использования
 const userItems = ref([])
 
 export function useUserItems() {
